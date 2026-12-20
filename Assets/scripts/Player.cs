@@ -1,8 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-public class Player : MonoBehaviour
-{
+public class Player : MonoBehaviour {
 
     // Use this for initialization
     void Start() {
@@ -11,6 +10,8 @@ public class Player : MonoBehaviour
 
     // Update is called once per frame
     void Update() {
-        this.gameObject.transform.Rotate(0.4f, 0.4f, 0.4f);
+        if (Input.GetKey(KeyCode.W)) {
+            this.gameObject.transform.Translate(0.0f, 0.1f, 0.0f);
+        }
     }
 }

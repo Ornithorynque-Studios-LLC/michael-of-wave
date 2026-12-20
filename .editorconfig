@@ -1,4 +1,31 @@
+# written by gemini cause fuck doing all this myself
 root = true
 
+# General defaults for all files in the repo
 [*]
+charset = utf-8
 end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# C# style rules (Michael Wave / Tuvalu spec)
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# Enforce K&R / 1TBS braces (opening brace on the same line)
+csharp_new_line_before_open_brace = none
+csharp_new_line_before_else = false
+csharp_new_line_before_catch = false
+csharp_new_line_before_finally = false
+
+# Enforce explicit `this.` qualification for all instance members
+dotnet_style_qualification_for_field = true:warning
+dotnet_style_qualification_for_property = true:warning
+dotnet_style_qualification_for_method = true:warning
+dotnet_style_qualification_for_event = true:warning
+
+# Keep formatting predictable in Unity 5.4 / VS 2017
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_space_after_keywords_in_control_flow_statements = true

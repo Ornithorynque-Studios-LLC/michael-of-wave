@@ -1,7 +1,7 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 
-public class MicrowaveDoor : MonoBehaviour {
+public class MicrowaveDoor : Door {
 
 	// Use this for initialization
 	void Start () {

@@ -2,11 +2,11 @@ using UnityEngine;
 using System.Collections;
 
 public class PlayerMovement : MonoBehaviour {
-
-    [SerializeField]
-    private GameObject playerCamera;
     [SerializeField]
     private Rigidbody playerRigidbody;
+
+    public GameObject playerCamera;
+    public CameraLerper test;
 
     private float cameraClamp = 90f;
 
@@ -16,6 +16,8 @@ public class PlayerMovement : MonoBehaviour {
     private float speed = 5f;
 
     public LayerMask floorMask;
+
+    public bool playerEnabled = true;
 
     // Use this for initialization
     void Start() {
@@ -46,6 +48,10 @@ public class PlayerMovement : MonoBehaviour {
 
         if (Input.GetKeyDown(KeyCode.Space) && this.isOnGround()) {
             this.playerRigidbody.AddForce(Vector3.up * 5.0f, ForceMode.Impulse);
+        }
+
+        if (Input.GetKeyDown(KeyCode.C)) {
+            this.test.thing();
         }
 
         float mouseX = Input.GetAxis("Mouse X");

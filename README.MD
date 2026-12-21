@@ -18,18 +18,21 @@ We get it, it's a wee bit enticing to say "mmm, well, project right here, let me
 
 (except for freeware ports such as the PlayStation Vita, we really don't care)
 
-As for licensure, we honestly do not care if you run it for personal use (we can't stop you), but you (the downloader viewing this very repo) are not allowed to distribute (even for free), sell, or modify (as in distribute/sell modified versions of) the game's code, assets, or other project files in any way (unless otherwise specified by the specific asset's terms). You are also disallowed from distributing or selling compiled binaries of the game derived from the unity project in this repository (aka pls don't share full builds online... though we really don't care about those who download said builds, only he who UPLOADS them >:c), with a distribution exception for "freeware" ports, as marked by Ornithorynque Studios (though the assets inside may only be distributed alongside the freeware package, not as standalone assets). You are not, under any circumstances, allowed to train any machine learning models (including Large Language Models) on anything found within this repository and/or compiled binaries of the Michael Wave video game (and if you do train an llm on our stuff anyways, we will reposess your spine. don't try us. for legal reasons this parenthetical is a joke.). If you need an exception to the above terms, you may reach out to us through [our discord server](https://discord.gg/hY9A7qTMN4), though exceptions may not always be granted. 
+As for licensure, we honestly do not care if you run it for personal use (we can't stop you), but you (the downloader viewing this very repo) are not allowed to distribute (even for free), sell, or modify (as in distribute/sell modified versions of) the game's code, assets, or other project files in any way (unless otherwise specified by the specific asset's terms). You are also disallowed from distributing or selling compiled binaries of the game derived from the unity project in this repository (aka pls don't share full builds online... though we really don't care about those who download said builds, only he who UPLOADS them >:c), with a distribution exception for "freeware" ports, as marked by Ornithorynque Studios (though the assets inside may only be distributed alongside the freeware package, not as standalone assets). You are not, under any circumstances, allowed to train any machine learning models (including Large Language Models) on anything found within this repository and/or compiled binaries of the Michael Wave video game (and if you do train an llm on our stuff anyways, we will reposess your spine. don't try us. for legal reasons this parenthetical is a joke.). If you need an exception to the above terms, you may reach out to us through [our discord server](https://discord.gg/hY9A7qTMN4), though exceptions may not always be granted. These terms are the license that is agreed to upon downloading/using the project inside of this repository.
+
+(i have no idea if this is legally binding but is good enough)
 
 ## Credits
 This project was made by Ornithorynque Studios, with the following members contributing to the project:
-* Dennis MacAlistair Ritchie (moral support and guiding us along the true path to programmer enlightenment)
-* tuvalutorture (Lead Developer & Director)
+* Dennis MacAlistair Ritchie (moral support and guiding us along the true path to programmer enlightenment. in ritchie and pointers to pointers pointing to more pointers but now they're void pointers we trust)
+* tuvalutorture (Lead Developer & Director; the person whose words you're reading)
 * Shykoikonic (Director & Art; Lexi the Smart Speaker's Voice)
 * Turrnut (Developer & Music)
 * artiecle (3D Artist)
 * Glaucus (Art & Gameplay)
 * Cloudy (Consultant)
 * [Ansh](https://github.com/Ansh-droid-glitch) (moral support / jester, for threatening to copy our idea, gave me at least a right laugh)
+* Benjamin Burnley & the gang (okay they didn't work on it nor is their music in the game 😔 but also their music is fucking amazing and i listened to it plenty while making this shit so like. ngl i wish i could put their music on the in-game radio station but "licensing" is a thing and music labels want eyewatering amounts of cash so like, no)
 
 ## Notes
-hey C# purists, i know you hate them K&R (dennis ritchie mentioned) braces. you like them allman braces don't you. how about you read our .editorconfig and fucking cry about it, nerd
+hey C# purists, i know you hate them K&R (dennis ritchie mentioned) braces. you like them allman braces don't you. how about you read our .editorconfig and fucking cry about it, nerd. we also enforce explicit "this." because FUCK YOU! (and we hate accidentally shadowing shit)

@@ -13,6 +13,26 @@ public class CameraLerper : MonoBehaviour {
             this.target = target;
             this.time = time;
         }
+
+        public IEnumerator lerpTwoCameras() {
+            Camera cam = Instantiate(this.source);
+            cam.name = "lerpmaster";
+            cam.gameObject.SetActive(true);
+            this.target.gameObject.SetActive(false);
+            this.source.gameObject.SetActive(false);
+            float elasped = 0f;
+            while (elasped < this.time) {
+                float prog = elasped / this.time;
+                cam.fieldOfView = Mathf.Lerp(this.source.fieldOfView, this.target.fieldOfView, prog);
+                cam.gameObject.transform.rotation = Quaternion.Lerp(this.source.gameObject.transform.rotation, this.target.gameObject.transform.rotation, prog);
+                cam.gameObject.transform.position = Vector3.Lerp(this.source.gameObject.transform.position, this.target.gameObject.transform.position, prog);
+                elasped += Time.deltaTime;
+                yield return null;
+            }
+            this.target.gameObject.SetActive(true);
+            cam.gameObject.SetActive(false);
+            Destroy(cam.gameObject);
+        }
     }
 
     // testing
@@ -20,49 +40,26 @@ public class CameraLerper : MonoBehaviour {
     public Camera micro;
     public bool toMicro = true;
 
-    private Queue<CameraLerp> lerpQueue; // ze queue is here just in case shit tries to get fucky. in most case shit will not get fucky. but in some case it might. and so we queue
+    private Queue<CameraLerp> lerpQueue = new Queue<CameraLerp>(); // ze queue is here just in case shit tries to get fucky. in most case shit will not get fucky. but in some case it might. and so we queue
     private bool lerping = false;
 
-    void Start() {
-        this.lerpQueue = new Queue<CameraLerp>();
-    }
-
-    public void thing() { // testing
+    public IEnumerator thing() { // testing
         Debug.Log("yay");
-        this.lerpCameras(toMicro ? player : micro, toMicro ? micro : player, 1f);
-        this.toMicro = !this.toMicro;
+        yield return this.lerpCameras(toMicro ? player : micro, !(this.toMicro = !this.toMicro) ? micro : player, 1f);
     }
 
-    public void lerpCameras(Camera one, Camera two, float time) {
+    public IEnumerator lerpCameras(Camera one, Camera two, float time) {
         this.lerpQueue.Enqueue(new CameraLerp(one, two, time));
-        if (!this.lerping) this.StartCoroutine(this.lerpLoop());
+        if (!this.lerping) yield return this.lerpLoop();
+        yield return null;
     }
 
     private IEnumerator lerpLoop() { // queue tastes better than linked list
         this.lerping = true;
         while (this.lerpQueue.Count > 0) {
-            yield return lerpTwoCameras(this.lerpQueue.Dequeue());
+            CameraLerp lerp = this.lerpQueue.Dequeue();
+            yield return lerp.lerpTwoCameras();
         }
         this.lerping = false;
-    }
-
-    private static IEnumerator lerpTwoCameras(CameraLerp lerp) {
-        Camera cam = Instantiate(lerp.source);
-        cam.name = "lerpmaster";
-        cam.gameObject.SetActive(true);
-        lerp.target.gameObject.SetActive(false);
-        lerp.source.gameObject.SetActive(false);
-        float elasped = 0f;
-        while (elasped < lerp.time) {
-            float prog = elasped / lerp.time;
-            cam.fieldOfView = Mathf.Lerp(lerp.source.fieldOfView, lerp.target.fieldOfView, prog);
-            cam.gameObject.transform.rotation = Quaternion.Lerp(lerp.source.gameObject.transform.rotation, lerp.target.gameObject.transform.rotation, prog);
-            cam.gameObject.transform.position = Vector3.Lerp(lerp.source.gameObject.transform.position, lerp.target.gameObject.transform.position, prog);
-            elasped += Time.deltaTime;
-            yield return null;
-        }
-        lerp.target.gameObject.SetActive(true);
-        cam.gameObject.SetActive(false);
-        Destroy(cam.gameObject);
     }
 }

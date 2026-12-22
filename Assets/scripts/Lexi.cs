@@ -20,6 +20,7 @@ public class Lexi : Item {
     }
 
     public override void interact() {
-
+        this.lightSpinny.SetActive(!this.lightSpinny.activeInHierarchy);
+        this.lightPulsey.SetActive(!this.lightPulsey.activeInHierarchy);
     }
 }

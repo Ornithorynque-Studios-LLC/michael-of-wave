@@ -28,15 +28,15 @@ public class Door : Interactable {
         this.setDoorOpen(!this.doorOpen);
     }
 
-    protected float calculateChunks(float target, float start) {
+    protected static float calculateChunks(float target, float start, int steps) {
         if (target == start) return 0.0f;
-        return System.Math.Abs(target - start) / this.steps * (this.doorOpen ? -1 : 1);
+        return (target - start) / steps;
     }
 
     protected virtual IEnumerator lerpDoor(Vector3 targetAngle, Vector3 startAngle) { // jank as shit function but fuck you, i didn't copy it from anywhere, so i win, motherfuckers
         this.doorIsChanging = true;
         Vector3 rot = startAngle;
-        Vector3 chunk = new Vector3(this.calculateChunks(targetAngle.x, startAngle.x), this.calculateChunks(targetAngle.y, startAngle.y), this.calculateChunks(targetAngle.z, startAngle.z));
+        Vector3 chunk = new Vector3(Door.calculateChunks(targetAngle.x, startAngle.x, this.steps), Door.calculateChunks(targetAngle.y, startAngle.y, this.steps), Door.calculateChunks(targetAngle.z, startAngle.z, this.steps));
         this.gameObject.transform.localEulerAngles = rot;
         for (int i = 0; i < this.steps; i++) {
             this.gameObject.transform.localEulerAngles = (rot += chunk);

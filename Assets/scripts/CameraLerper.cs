@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 public class CameraLerper : MonoBehaviour {
-    private struct CameraLerp {
+    private struct CameraLerp { // struct tastier than class (heapless)
         public Camera source;
         public Camera target;
         public float time;
@@ -35,31 +35,21 @@ public class CameraLerper : MonoBehaviour {
         }
     }
 
-    // testing
-    public Camera player;
-    public Camera micro;
-    public bool toMicro = true;
+    private static Queue<CameraLerp> lerpQueue = new Queue<CameraLerp>(); // ze queue is here just in case shit tries to get fucky. in most case shit will not get fucky. but in some case it might. and so we queue
+    private static bool lerping = false;
 
-    private Queue<CameraLerp> lerpQueue = new Queue<CameraLerp>(); // ze queue is here just in case shit tries to get fucky. in most case shit will not get fucky. but in some case it might. and so we queue
-    private bool lerping = false;
-
-    public IEnumerator thing() { // testing
-        Debug.Log("yay");
-        yield return this.lerpCameras(toMicro ? player : micro, !(this.toMicro = !this.toMicro) ? micro : player, 1f);
-    }
-
-    public IEnumerator lerpCameras(Camera one, Camera two, float time) {
-        this.lerpQueue.Enqueue(new CameraLerp(one, two, time));
-        if (!this.lerping) yield return this.lerpLoop();
+    public static IEnumerator lerpCameras(Camera one, Camera two, float time) {
+        CameraLerper.lerpQueue.Enqueue(new CameraLerp(one, two, time));
+        if (!CameraLerper.lerping) yield return lerpLoop();
         yield return null;
     }
 
-    private IEnumerator lerpLoop() { // queue tastes better than linked list
-        this.lerping = true;
-        while (this.lerpQueue.Count > 0) {
-            CameraLerp lerp = this.lerpQueue.Dequeue();
+    private static IEnumerator lerpLoop() { // queue tastes better than linked list
+        CameraLerper.lerping = true;
+        while (CameraLerper.lerpQueue.Count > 0) {
+            CameraLerp lerp = CameraLerper.lerpQueue.Dequeue();
             yield return lerp.lerpTwoCameras();
         }
-        this.lerping = false;
+        CameraLerper.lerping = false;
     }
 }

@@ -1,3 +1,4 @@
+// script that dictates how doors behave
 using UnityEngine;
 using System.Collections;
 
@@ -5,12 +6,12 @@ public class Door : Interactable {
     public bool doorOpen = false;
     public bool doorIsChanging = false;
 
-    [SerializeField]
-    protected float angleTarget;
-    [SerializeField]
-    protected float angleStart;
-    [SerializeField]
-    protected int steps;
+    [SerializeField] protected Vector3 angleTarget;
+    [SerializeField] protected Vector3 angleStart;
+    [SerializeField] protected int steps;
+
+    public UnityEngine.Events.UnityEvent onOpen;
+    public UnityEngine.Events.UnityEvent onClose;
 
     // Use this for initialization
     void Start() {
@@ -27,22 +28,28 @@ public class Door : Interactable {
         this.setDoorOpen(!this.doorOpen);
     }
 
-    protected virtual IEnumerator lerpDoor(float targetAngle, float startAngle) { // jank as shit function but fuck you, i didn't copy it from anywhere, so i win, motherfuckers
+    protected float calculateChunks(float target, float start) {
+        if (target == start) return 0.0f;
+        return System.Math.Abs(target - start) / this.steps * (this.doorOpen ? -1 : 1);
+    }
+
+    protected virtual IEnumerator lerpDoor(Vector3 targetAngle, Vector3 startAngle) { // jank as shit function but fuck you, i didn't copy it from anywhere, so i win, motherfuckers
         this.doorIsChanging = true;
-        float chunks = System.Math.Abs(targetAngle - startAngle) / this.steps * (this.doorOpen ? -1 : 1);
-        Vector3 rot = new Vector3(0.0f, 0.0f, startAngle);
+        Vector3 rot = startAngle;
+        Vector3 chunk = new Vector3(this.calculateChunks(targetAngle.x, startAngle.x), this.calculateChunks(targetAngle.y, startAngle.y), this.calculateChunks(targetAngle.z, startAngle.z));
         this.gameObject.transform.localEulerAngles = rot;
-        for (int i = 0; i < this.steps && ((int)System.Math.Floor(rot.z) != targetAngle) && ((int)System.Math.Ceiling(rot.z) != targetAngle); i++) { // math ops cause fuck yo IEEE floating point errors
-            rot.z += chunks;
-            this.gameObject.transform.localEulerAngles = rot;
+        for (int i = 0; i < this.steps; i++) {
+            this.gameObject.transform.localEulerAngles = (rot += chunk);
             yield return new WaitForSeconds(0.075f);
         }
         this.doorIsChanging = false;
+        if (!this.doorOpen) this.onClose.Invoke();
     }
 
     public virtual void setDoorOpen(bool doorOpen) {
         if (this.doorIsChanging) return;
         this.doorOpen = doorOpen;
+        if (this.doorOpen) this.onOpen.Invoke();
         this.StartCoroutine(this.lerpDoor(this.doorOpen ? this.angleTarget : this.angleStart, !doorOpen ? this.angleTarget : this.angleStart));
     } 
 }

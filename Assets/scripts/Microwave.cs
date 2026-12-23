@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 
 public class Microwave : Interactable {
-    public MicrowaveDoor theDoor;
+    public Door theDoor;
     public GameObject theLight;
     public GameObject theDish;
     public GameObject thePoint;
@@ -10,7 +10,8 @@ public class Microwave : Interactable {
 
     // Use this for initialization
     void Start() {
-
+        this.theDoor.onOpen.AddListener(() => { this.theLight.SetActive(true); });
+        this.theDoor.onClose.AddListener(() => { this.theLight.SetActive(false); });
     }
 
     // Update is called once per frame

@@ -15,7 +15,7 @@ public class MicrowaveDoor : Door {
 
     }
 
-    protected override IEnumerator lerpDoor(float targetAngle, float startAngle) { // jank as shit function but fuck you, i didn't copy it from anywhere, so i win, motherfuckers
+    protected override IEnumerator lerpDoor(Vector3 targetAngle, Vector3 startAngle) { // jank as shit function but fuck you, i didn't copy it from anywhere, so i win, motherfuckers
         yield return this.StartCoroutine(base.lerpDoor(targetAngle, startAngle));
         this.microwave.theLight.SetActive(this.doorOpen);
     }

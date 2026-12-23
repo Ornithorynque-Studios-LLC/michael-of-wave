@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class CameraLerper : MonoBehaviour {
+public class CameraLerper : ScriptableObject {
     private struct CameraLerp { // struct tastier than class (heapless)
         public Camera source;
         public Camera target;

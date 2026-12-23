@@ -4,6 +4,7 @@ using System.Collections;
 
 public class Player : MonoBehaviour {
     public GameObject playerHand;
+    public GameObject heldObject = null;
     public Camera playerCamera;
     public bool playerEnabled = true;
 

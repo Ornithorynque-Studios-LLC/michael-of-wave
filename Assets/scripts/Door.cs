@@ -13,6 +13,9 @@ public class Door : Interactable {
     public UnityEngine.Events.UnityEvent onOpen;
     public UnityEngine.Events.UnityEvent onClose;
 
+    private bool stoppedPrematurely = false;
+    private Vector3 stoppedAngle;
+
     // Use this for initialization
     void Start() {
 

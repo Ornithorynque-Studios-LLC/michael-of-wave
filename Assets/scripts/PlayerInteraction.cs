@@ -5,7 +5,8 @@ using System.Collections;
 public class PlayerInteraction : MonoBehaviour {
     [SerializeField]
     private Player player;
-    
+    [SerializeField]
+    private LayerMask placeableLayer;
 
     // Use this for initialization
     void Start() {
@@ -16,14 +17,51 @@ public class PlayerInteraction : MonoBehaviour {
     void Update() {
         if (!this.player.playerEnabled) return;
 
+        if (Input.GetMouseButtonDown(0)) {
+            GameObject obj = this.itemWhoseSoulYouAreCurrentlyPeeringInto();
+            if (obj != null) {
+                Item item = obj.GetComponent<Item>();
+                if (item != null) {
+                    if (this.player.heldObject != null) this.swapItem(item);
+                    else this.yoinkItem(item);
+                } else if (obj.layer == this.placeableLayer.value && this.player.heldObject != null) {
+
+                }
+
+            }
+        }
+
         if (Input.GetMouseButtonDown(1)) {
-            Ray looking = this.player.playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
-            RaycastHit hit;
-            if (Physics.Raycast(looking, out hit, 2.5f * (this.player.playerCamera.gameObject.transform.localEulerAngles.x > 45 ? 2 : 1))) {
-                Interactable interactable = hit.collider.gameObject.GetComponent<Interactable>();
+            GameObject obj = this.itemWhoseSoulYouAreCurrentlyPeeringInto();
+            if (obj != null) {
+                Interactable interactable = obj.GetComponent<Interactable>();
                 if (interactable != null) interactable.interact();
             }
         }
+    }
+
+    private GameObject itemWhoseSoulYouAreCurrentlyPeeringInto() {
+        Ray looking = this.player.playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+        RaycastHit hit;
+        return Physics.Raycast(looking, out hit, 2.5f * (this.player.playerCamera.gameObject.transform.localEulerAngles.x > 45 ? 2 : 1)) ? hit.collider.gameObject : null;
+    }
+
+    private void placeItem() {
+
+    }
+
+    private void swapItem(Item item) {
+
+    }
+
+    private void yoinkItem(Item item) {
+        this.player.heldObject = item.gameObject;
+        item.transform.SetParent(this.player.playerHand.transform);
+        item.transform.localPosition = Vector3.zero;
+        item.originalScale = item.transform.localScale;
+        item.transform.localScale = item.heldScale;
+        Rigidbody itemRB = item.gameObject.GetComponent<Rigidbody>();
+        if (itemRB != null) itemRB.isKinematic = true;
     }
 
     private void interactWithItem() {

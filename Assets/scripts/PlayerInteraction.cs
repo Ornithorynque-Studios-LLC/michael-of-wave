@@ -18,7 +18,8 @@ public class PlayerInteraction : MonoBehaviour {
         if (!this.player.playerEnabled) return;
 
         if (Input.GetMouseButtonDown(0)) {
-            GameObject obj = this.itemWhoseSoulYouAreCurrentlyPeeringInto();
+            RaycastHit hit;
+            GameObject obj = this.itemWhoseSoulYouAreCurrentlyPeeringInto(out hit);
             if (obj != null) {
                 Item item = obj.GetComponent<Item>();
                 if (item != null) {
@@ -41,8 +42,12 @@ public class PlayerInteraction : MonoBehaviour {
     }
 
     private GameObject itemWhoseSoulYouAreCurrentlyPeeringInto() {
-        Ray looking = this.player.playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
         RaycastHit hit;
+        return this.itemWhoseSoulYouAreCurrentlyPeeringInto(out hit);
+    }
+
+    private GameObject itemWhoseSoulYouAreCurrentlyPeeringInto(out RaycastHit hit) {
+        Ray looking = this.player.playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
         return Physics.Raycast(looking, out hit, 2.5f * (this.player.playerCamera.gameObject.transform.localEulerAngles.x > 45 ? 2 : 1)) ? hit.collider.gameObject : null;
     }
 
